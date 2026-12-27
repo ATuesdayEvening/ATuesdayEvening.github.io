@@ -755,9 +755,9 @@
       suppressUntil=performance.now()+800;
       return;
     }
-    // Browsers can omit the compatibility click just after a swipe. Only the
-    // two scene buttons act on touch-up. Deduplicate their trailing click.
-    if (e.pointerType==='touch' && (action===bloom || action===mode)) {
+    // A swipe can suppress the browser's next compatibility click. Handle
+    // deliberate control taps once on release. Links keep native navigation.
+    if (e.pointerType==='touch' && action?.matches('button,summary')) {
       suppressUntil=performance.now()+800;
       const target=document.elementFromPoint(e.clientX,e.clientY);
       if (target && actionAt(target)===action) action.click();
