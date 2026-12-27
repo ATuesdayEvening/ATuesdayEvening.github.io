@@ -1,5 +1,5 @@
-import { releaseWater } from './ripples.js';
-import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } from './surface.js';
+import { releaseWater } from './ripples.js?v=2';
+import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } from './surface.js?v=2';
 
 const trigger = document.querySelector('.garden-switch');
 const tree = trigger.querySelector('img');
@@ -26,6 +26,12 @@ function optics() {
   paintScene(world,cx,cy,dpi,night);
   const icon = trigger.querySelector('picture').offsetWidth*dpi;
   sharp.drawImage(tree,(w-icon)/2,(w-icon*1.1)/2,icon,icon*1.1);
+  // Tint before refraction so both the dry and submerged tree use the same ink.
+  if (night) {
+    sharp.globalCompositeOperation='source-in';
+    sharp.fillStyle='#9ee5ff';
+    sharp.fillRect(0,0,w,w);
+  }
   wet.filter = 'blur('+Math.max(.65, r*.024)+'px)';
   wet.drawImage(sharp.canvas,0,0);
   wet.filter = 'none';
@@ -55,7 +61,7 @@ function optics() {
   clearTree = sharp.canvas;
   wetTree = wet.canvas;
   tint = ctx.createRadialGradient(0,0,0,0,0,radius);
-  const deep = night ? '#0d0b39' : '#280f2c';
+  const deep = night ? '#03193f' : '#280f2c';
   tint.addColorStop(0,deep+'98');
   tint.addColorStop(.64,deep+'87');
   tint.addColorStop(.84,deep+'54');
@@ -63,7 +69,7 @@ function optics() {
   tint.addColorStop(1,'#e0edff51');
   rim = ctx.createLinearGradient(-.6*radius,-radius,.8*radius,radius);
   rim.addColorStop(0,'#fffef7');
-  rim.addColorStop(.32,'#ffe6f3c0');
+  rim.addColorStop(.32,night?'#95dfffc0':'#ffe6f3c0');
   rim.addColorStop(.51,'#f6e6ff65');
   rim.addColorStop(.77,night?'#a8eeffcb':'#ffc3e4e3');
   rim.addColorStop(1,'#fffcea');
@@ -71,7 +77,7 @@ function optics() {
   bevel.addColorStop(0,'#ffffff9e');
   bevel.addColorStop(.17,'#fff1ff08');
   bevel.addColorStop(.65,'#a3b4f406');
-  bevel.addColorStop(.92,'#ffd7fc28');
+  bevel.addColorStop(.92,night?'#85cfff40':'#ffd7fc28');
   bevel.addColorStop(1,'#fffaffb9');
 }
 
@@ -175,12 +181,12 @@ function paint() {
   perimeter(ctx,ring);
   ctx.clip();
   const highlight = night ? '#9edfff' : '#ffd5e6';
-  glint(ctx,r*(-.45+lightX*.19),r*(-.79+lightY*.12),r*.58,r*.29,.5*wet,'#fff9fb');
+  glint(ctx,r*(-.45+lightX*.19),r*(-.79+lightY*.12),r*.58,r*.29,.5*wet,night?'#bcf0ff':'#fff9fb');
   glint(ctx,r*(.42-lightX*.12),r*(.84-lightY*.08),r*.55,r*.22,.56*wet,highlight);
   glint(ctx,r*lightX,r*lightY,r*.56,r*.51,.15*wet*Math.hypot(lightX,lightY),'#fff6ed');
   ctx.globalAlpha = wet;
   streak(-2.24,1.04,r*.06,r*.064,.92,'#fffdf4');
-  streak(-2.59,.35,r*.027,r*.16,.75,'#fff6ef');
+  streak(-2.59,.35,r*.027,r*.16,.75,night?'#9ee7ff':'#fff6ef');
   streak(-.75,.64,r*.029,r*.071,.71,'#edfaff');
   streak(.94,1.01,r*.055,r*.076,.85,night?'#e0ffff':'#fff6fc');
   streak(1.58,.4,r*.028,r*.061,.57,highlight);
@@ -264,6 +270,7 @@ function splash() {
 
 function resize() {
   if (!tree.naturalWidth || !ctx) return;
+  night = document.documentElement.classList.contains('blue');
   const box = trigger.getBoundingClientRect();
   const d = box.width;
   radius = d/2-1;

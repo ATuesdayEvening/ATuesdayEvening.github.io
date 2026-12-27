@@ -1,4 +1,4 @@
-import {clamp, motion, meadow} from './surface.js';
+import {clamp, motion, meadow} from './surface.js?v=2';
 
 // The outgoing crest is transient. Only the narrow wave front samples the
 // photograph, never the text, links, or the entire live document.
@@ -45,9 +45,9 @@ function awaken(origin, arrival, fromTree) {
   const treeAt = fromTree ? Infinity : arrival(distance(emblem)-emblem.offsetWidth*.42);
   targets.forEach((el,i)=>{
     const start = times[i];
-    if (el.matches('.born')) {
+    if (el.matches('.born,.returning') && fromTree) {
       // Stems arrive beneath the advancing edge of the wave.
-      if (fromTree) el.style.setProperty('--sprout-delay',Math.max(0,start-.13)+'s');
+      el.style.setProperty('--sprout-delay',Math.max(0,start-.13)+'s');
     } else if (el.matches('.rooted')) {
       animate(el,[{rotate:'0deg'},{rotate:'9deg',offset:.24},{rotate:'-4deg',offset:.58},{rotate:'0deg'}],start,780);
     } else if (el.matches('.halo')) {

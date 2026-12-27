@@ -1,5 +1,5 @@
 // The link works on its own. Glass is a small, transparent layer beneath its label.
-import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } from './surface.js';
+import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } from './surface.js?v=2';
 
 (() => {
   const link = document.querySelector('.listen');
@@ -73,9 +73,11 @@ import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } f
       }
     }
     lens = refract();
-    const tint = night ? '#0b113b' : '#2a0b27';
+    const tint = night ? '#041a40' : '#2a0b27';
     fill = gradient(0, ry, [[0,'#fffeff55'],[.17,tint+'68'],[.38,tint+'bc'],[.66,tint+'b5'],[.86,tint+'56'],[1,'#ffffff48']]);
-    edge = gradient(rx,0,[[0,'#fffbee'],[.1,'#fff6ff'],[.27,night?'#bdefff':'#ffd0e0'],[.5,'#ffffff76'],[.77,'#ffeaffdf'],[.9,'#fff9fa'],[1,'#c3eeff']]);
+    edge = gradient(rx,0,night
+      ? [[0,'#e0faff'],[.1,'#bef3ff'],[.27,'#81d6ff'],[.5,'#bedfff91'],[.77,'#9edcffdf'],[.9,'#effaff'],[1,'#96d6ff']]
+      : [[0,'#fffbee'],[.1,'#fff6ff'],[.27,'#ffd0e0'],[.5,'#ffffff76'],[.77,'#ffeaffdf'],[.9,'#fff9fa'],[1,'#c3eeff']]);
     inner = gradient(0,ry,[[0,'#fafaff98'],[.24,'#ffe4fd15'],[.57,'#6d509e0a'],[.82,night?'#88ceff39':'#ff88c03b'],[1,'#fff4ff85']]);
     shine = gradient(0,ry,[[0,'#ffffff46'],[.23,'#fff4ff0e'],[.48,'#fff0ff00'],[.77,'#fff0ff00'],[1,'#fff3ff48']]);
     pressure = vx = vy = glow = lightX = lightY = 0;
@@ -120,7 +122,7 @@ import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } f
     ctx.stroke();
     ctx.fillStyle = shine;
     ctx.fill();
-    glint(ctx,-rx*.55+lightX*rx*.25,-ry*.85,rx*.52,ry*.52,.59,'#ffedfa');
+    glint(ctx,-rx*.55+lightX*rx*.25,-ry*.85,rx*.52,ry*.52,.59,night?'#a4e6ff':'#ffedfa');
     glint(ctx,rx*.51+lightX*rx*.24,ry*.84,rx*.49,ry*.5,.57,night?'#9febff':'#ffc0db');
     if (glow>.01) glint(ctx,lightX*rx,lightY*ry,ry*2.3,ry*1.5,glow*.28,night?'#afdeff':'#ffd0ea');
     ctx.restore();
@@ -128,11 +130,11 @@ import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } f
     ctx.lineWidth = 1.05 + glow*.35;
     ctx.stroke();
     sheen(51,68,ry*.106,2,.93,'#fffdf5');
-    sheen(55,62,ry*.064,ry*.23,.63,'#ffe6e9');
-    sheen(70,81,ry*.045,1.7,.56,'#fff3fa');
+    sheen(55,62,ry*.064,ry*.23,.63,night?'#9fe8ff':'#ffe6e9');
+    sheen(70,81,ry*.045,1.7,.56,night?'#cdf4ff':'#fff3fa');
     sheen(5,24,ry*.103,2.2,.77,night?'#d3f7ff':'#ffebf3');
     sheen(8,17,ry*.056,ry*.21,.58,night?'#92f4ff':'#ffbada');
-    sheen(33,43,ry*.065,1.9,.42,'#f2c3ff');
+    sheen(33,43,ry*.065,1.9,.42,night?'#79ccff':'#f2c3ff');
     // Keep the two signature stars attached to the moving glass.
     sparks[0].style.translate = (p[N]+rx).toFixed(2)+'px '+p[N+1].toFixed(2)+'px';
     sparks[1].style.translate = (p[0]-rx).toFixed(2)+'px '+p[1].toFixed(2)+'px';

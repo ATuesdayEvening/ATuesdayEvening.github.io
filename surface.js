@@ -28,7 +28,7 @@ export function paintScene(t, cx, cy, scale, night) {
   const [px, py] = getComputedStyle(meadow).objectPosition.split(' ').map(v=>parseFloat(v)/100);
   const dx = rect.left + (rect.width - meadow.naturalWidth*zoom)*px - cx;
   const dy = rect.top + (rect.height - meadow.naturalHeight*zoom)*py - cy;
-  t.filter = night ? 'hue-rotate(-58deg) saturate(170%) brightness(75%)' : 'saturate(145%)';
+  t.filter = night ? getComputedStyle(meadow).getPropertyValue('--moonlight').trim() : 'saturate(145%)';
   t.drawImage(meadow, w/2+dx*scale, h/2+dy*scale, meadow.naturalWidth*zoom*scale, meadow.naturalHeight*zoom*scale);
   t.filter = 'none';
 }

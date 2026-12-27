@@ -51,16 +51,15 @@
   .art, .art::before, .art::after, .land, .dust { position:absolute; inset:0; pointer-events:none }
   .art { overflow:hidden; z-index:-1; background:#421c3a }
   .land { width:100%; height:100%; object-fit:cover; object-position:center 49%;
-    filter:saturate(1.045) brightness(.91) }
+    filter:brightness(.91) grayscale(0) sepia(0) hue-rotate(0deg) saturate(1.045) }
   .art::before, .art::after { content:""; z-index:1; transition:opacity 1.3s ease }
-  .art::before { background:
+  .art::before { z-index:2; background:
     radial-gradient(ellipse 35% 42% at top left, #1b082ac9, transparent 90%),
     linear-gradient(#200d2945, transparent 22%, #17072115 36%, #240f2966 50%, #200c2096 69%, #180617b8 83%, #110417 103%),
     radial-gradient(ellipse 75% 80% at 50% 43%, transparent 30%, #2a0e321c 60%, #13071dda 109%) }
-  .art::after { opacity:0; background:
-    radial-gradient(ellipse 35% 42% at top left, #15062dc9, transparent 90%),
-    linear-gradient(#05002c6b, #2115670f 27%, #1f10621f 38%, #110d4366 55%, #11062e66 70%, #120629a4 85%, #040222f7 109%),
-    radial-gradient(ellipse 75% 80% at 50% 43%, transparent 25%, #00093824 60%, #05001ced 109%) }
+  .art::after { opacity:0; z-index:0; background:
+    radial-gradient(ellipse 36% 43% at top left,#020f3080,transparent 90%),
+    linear-gradient(#021339c2,#08368360 23%,#5097eb21 36%,#06215d49 55%,#0418387a 73%,#010a21ee 103%) }
   .ripples { pointer-events:none; position:absolute; inset:0; z-index:-1; width:100%; height:100% }
   .dust { overflow:hidden; z-index:-1 }
   .spark { position:absolute; color:#fff9ed; transform:translate(-50%,-50%);
@@ -120,16 +119,19 @@
   .switch:hover svg { transform:rotate(-14deg) scale(1.12) }
   .sun, .blue .moon { display:none }
   .blue .sun { display:block }
-  .switch::before { position:absolute; right:100%; white-space:nowrap; content:"Blue hour";
-    font:11px/1.4 Mono,monospace; letter-spacing:.1em; text-transform:uppercase;
-    opacity:0; transform:translateX(4px); transition:.25s; pointer-events:none }
-  .blue .switch::before { content:"Sunset" }
-  @media (hover:hover) {
-    .switch:hover::before, .switch:focus-visible::before { opacity:1; transform:translateX(0) }
-  }
-  .blue { --ice:#dbd4ff }
-  .blue .land { filter:saturate(1.7) brightness(.62) hue-rotate(-58deg) contrast(1.08) }
-
+  .blue { color:#dceeff; background:#06132f; --ice:#aadaff;
+    --moonlight:brightness(.66) grayscale(.97) sepia(.8) hue-rotate(-176deg) saturate(3.36) }
+  .blue .land { filter:var(--moonlight) }
+  .blue h1 { color:#e3f6ff; text-shadow:0 1px 6px #00143da8,0 3px 19px #041336c4,0 0 22px #84caff8f }
+  .blue .roles,.blue .links { color:#d5ecff; text-shadow:0 1px 7px #020f2e,0 1px 12px #04132d }
+  .blue .links::before { background:radial-gradient(ellipse closest-side,#04122b88 15%,#04122b55 77%,transparent 100%) }
+  .blue a.details:hover .destination { text-shadow:0 0 12px var(--ice) }
+  .blue .spark { color:#d6f2ff; filter:drop-shadow(0 0 5px #6dbdff) }
+  .blue .switch,.blue .garden-switch { color:#dcf7ff; filter:drop-shadow(0 2px 5px #001032b8) }
+  .blue .listen,.blue .spotify { color:#e3f6ff }
+  .blue .listen.glass { text-shadow:0 1px 4px #000f24,0 0 7px #02143e }
+  .blue .links a::selection,.blue .details .destination::selection,.blue h1::selection,.blue ::selection {
+    background:#a9daff; color:#041432 }
   .blue .art::before { opacity:0 }
   .blue .art::after { opacity:1 }
   @media (min-aspect-ratio:21/10) {
@@ -164,10 +166,6 @@
     .answer { font-size:10px; top:calc(100% + 2px) }
   }
 
-  @media (any-pointer:fine) {
-    html, body, main { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20stop-color%3D%22%23ffe3f3%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23ff93c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb579c%22%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23341431%22%20stroke-width%3D%222.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23cdf18b%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M24%2027Q24%2018%2034%2018Q32%2026%2024%2027ZM25%2029Q18%2025%2014%2031Q20%2034%2025%2029Z%22%20fill%3D%22%23a1bd70%22%20stroke%3D%22%23443044%22%20stroke-width%3D%221%22%2F%3E%20%3Cpath%20d%3D%22M25%2026L31%2021M24%2029%2017%2031%22%20stroke%3D%22%23f8f0a5%22%2F%3E%20%3Cg%20transform%3D%22rotate(-19%2014%2014)%22%3E%3Cg%20transform%3D%22rotate(0%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224.2%22%20fill%3D%22%23ffb846%22%20stroke%3D%22%23963452%22%2F%3E%20%3Ccircle%20cx%3D%2213.6%22%20cy%3D%2213.3%22%20r%3D%222.9%22%20fill%3D%22%23fff2a7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2212.8%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 14 14, auto }
-    a, button, summary, a *, button *, summary *, .crown { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20stop-color%3D%22%23fffaff%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23ffcae6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb579c%22%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23341431%22%20stroke-width%3D%222.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23cdf18b%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M24%2027Q24%2018%2034%2018Q32%2026%2024%2027ZM25%2029Q18%2025%2014%2031Q20%2034%2025%2029Z%22%20fill%3D%22%23a1bd70%22%20stroke%3D%22%23443044%22%20stroke-width%3D%221%22%2F%3E%20%3Cpath%20d%3D%22M25%2026L31%2021M24%2029%2017%2031%22%20stroke%3D%22%23f8f0a5%22%2F%3E%20%3Cg%20transform%3D%22rotate(14%2014%2014)%20translate(-1.1%20-1.1)%20scale(1.08)%22%3E%3Cg%20transform%3D%22rotate(0%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224.2%22%20fill%3D%22%23ffb846%22%20stroke%3D%22%23963452%22%2F%3E%20%3Ccircle%20cx%3D%2213.6%22%20cy%3D%2213.3%22%20r%3D%222.9%22%20fill%3D%22%23fff2a7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2212.8%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%20%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23ae507e%22%20stroke-width%3D%22.6%22%20d%3D%22M30%201%2031%206%2035%207%2031%208%2030%2013%2029%208%2025%207%2029%206ZM5%2024%206%2027%209%2028%206%2029%205%2033%204%2029%201%2028%204%2027Z%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 14 14, pointer }
-  }
   @media (prefers-reduced-motion:no-preference) {
     .dust .spark::before {
       animation:glimmer var(--period,5s) var(--offset,0s) ease-in-out infinite }
@@ -185,19 +183,21 @@
     }
   }
   /* Keep the moving orbits on their own small layers, behind the photograph. */
-  .relic { position:absolute; left:50%; top:-2.5%; height:87%; aspect-ratio:1005/1280; transform:translateX(-51.5%) }
+  .relic { position:absolute; z-index:1; left:50%; top:-2.5%; height:87%; aspect-ratio:1005/1280; transform:translateX(-51.5%) }
   .stone { position:absolute; inset:11.25% auto auto 28.656716%; width:46.169154%; height:55%;
     filter:drop-shadow(0 0 14px #fff5fe5c) }
   .marble { display:block; width:100%; height:100%; clip-path:url(#outline);
-    filter:brightness(.852) contrast(2.2) saturate(.67) hue-rotate(-5deg);
+    filter:brightness(.852) contrast(2.2) brightness(1) grayscale(0) sepia(0) hue-rotate(-5deg) saturate(.67);
     -webkit-mask-image:linear-gradient(black 57.73%, #000c 70.45%, #0004 86.82%, transparent 97.73%);
     mask-image:linear-gradient(black 57.73%, #000c 70.45%, #0004 86.82%, transparent 97.73%) }
   .marble, .land { transition:filter 1.3s ease }
-  .blue .marble { filter:brightness(.829) contrast(2.25) saturate(.59) hue-rotate(-48deg) }
+  .blue .marble { filter:brightness(.865) contrast(2.2) brightness(.8) grayscale(1) sepia(.52) hue-rotate(-178deg) saturate(2.55) }
+  .blue .stone { filter:drop-shadow(0 0 16px #86caff85) }
   .halo { position:absolute; left:54%; top:26.6%; transform:translate(-50%,-50%);
     width:39.5%; aspect-ratio:1; border-radius:50%; color:#fff5de;
     background:radial-gradient(circle, #fff2cb50 0%, #ffd1e040 43%, #ffebe224 58%, transparent 70%) }
   .blue .halo { color:#f1faff; background:radial-gradient(circle,#cce1ff52,#98cdff37 40%,transparent 72%) }
+  .blue .orbit { filter:drop-shadow(0 0 4px #8ddfff) }
   .orbit { position:absolute; width:100%; height:100%; fill:currentColor; filter:drop-shadow(0 0 3px #fff6edab);
     transform-origin:center; animation:spin 58s linear infinite }
   .inner { animation:spin 84s linear infinite reverse }
@@ -245,20 +245,18 @@
   .garden-switch canvas { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
     pointer-events:none }
   .garden-switch.submerged picture { opacity:0 }
-  .garden-switch::after { content:"Bloom"; position:absolute; top:calc(100% + 7px); left:50%; white-space:nowrap;
-    font:10px/1.4 Mono,monospace; letter-spacing:.1em; text-transform:uppercase;
-    opacity:0; transform:translate(-50%,-3px); transition:.25s; pointer-events:none }
-  .garden-switch[aria-pressed=true]::after { content:"Clear blooms" }
-  @media (hover:hover) {
-    .garden-switch:is(:hover,:focus-visible)::after { opacity:1; transform:translate(-50%,0) }
-  }
+  .blue .garden-switch:not(.submerged) img { filter:var(--moonlight) brightness(1.18) }
   .trail,.garden,.wish { position:absolute; inset:0; overflow:hidden; pointer-events:none }
   .garden,.wish { z-index:-1 }
   .garden { top:52%; pointer-events:auto; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none }
   @media (min-height:540px), (min-height:312px) and (min-width:530px) {
     .garden { touch-action:pinch-zoom }
   }
-  .blue .stem { filter:hue-rotate(-42deg) saturate(.95) }
+  .blue .stem { filter:brightness(.79) grayscale(1) sepia(.76) hue-rotate(-179deg) saturate(3.05) }
+  .blue .crown::before { background:radial-gradient(ellipse,#77c9ff9e 0%,#50b6ff30 45%,transparent 70%) }
+  .blue .petal { background:linear-gradient(30deg,#3388f3,#c5f3ff) }
+  .blue .meteor { background:linear-gradient(90deg,transparent,#70bcff 74%,#cefbff); box-shadow:0 0 7px #499eff9e }
+  .blue .meteor::after { background:#d6f8ff; box-shadow:0 0 9px 3px #a1e3ff,0 0 16px 6px #297efe }
   .stem { position:absolute; left:var(--x); top:var(--y); width:var(--d); aspect-ratio:1;
     transform:translate(-50%,-50%) rotate(var(--angle)); transform-origin:50% 50% }
   .sway { display:block; position:absolute; inset:0; transform-origin:50% 163% }
@@ -279,7 +277,10 @@
   .crown:is(:hover,.lit)::before { opacity:1 }
   .born .sway { animation:grow .58s var(--sprout-delay,0s) cubic-bezier(.22,.91,.29,1.2) backwards }
   .born .crown i { animation:open .6s var(--sprout-delay,0s) cubic-bezier(.2,.9,.32,1.24) backwards }
+  .rooted.returning { animation:unfold .65s var(--sprout-delay,0s) cubic-bezier(.22,.91,.29,1.2) backwards }
+  @keyframes unfold { from { scale:.12; opacity:0 } to { scale:1; opacity:1 } }
   .stem.spent .sway { animation:wither .48s ease-in forwards }
+  .spent,.spent .crown { pointer-events:none }
   .petal { position:absolute; height:var(--h); width:calc(var(--h) * .65);
     background:linear-gradient(30deg,#ff6e9e,#ffebed); border-radius:50% 75% 40% 70%; opacity:.94; pointer-events:none }
   .meteor { position:absolute; height:2px; width:clamp(80px,15vw,210px); border-radius:50%;
@@ -352,14 +353,38 @@
     .answer { top:100%; font-size:9px }
     .garden { top:48% }
   }
-  /* Labels remain visible without hover. A finger can play with the glass
-     while a stationary tap keeps the normal action of the link or button. */
+  /* Keep the glass responsive to a swipe and leave text selectable. */
   .poster, .poster * { -webkit-tap-highlight-color:transparent }
   .art,.garden,.wish,.dust,.trail,.ripples,button,summary,.listen,svg,canvas,img {
     -webkit-user-select:none; user-select:none; -webkit-user-drag:none }
   h1,a.details .destination,.address a { -webkit-user-select:text; user-select:text }
   .links a,.links .destination { -webkit-user-drag:none }
   .address a { cursor:text }
+  .poster.flower-pointer,.poster.flower-pointer * { cursor:none }
+  .click-fx {
+    --tip:#ffe3f3; --silk:#ff93c7; --heart:#e64086; --ink:#5d1c42;
+    --leaf:#98b962; --vein:#e1f9a9; --pollen:#ffb846; --core:#fff2a7;
+    position:fixed; left:-18px; top:-18px; width:36px; height:36px; z-index:10;
+    overflow:visible; user-select:none; pointer-events:none; opacity:0; transition:opacity .13s }
+  .click-fx.over { --tip:#fffaff; --silk:#ffcae6 }
+  .blue .click-fx {
+    --tip:#d5f7ff; --silk:#77d4ff; --heart:#2576ee; --ink:#08235d;
+    --leaf:#4288cb; --vein:#aeedff; --pollen:#66caff; --core:#d4faff }
+  .blue .click-fx.over { --tip:#effbff; --silk:#aeeaff }
+  .click-fx.shown { opacity:1; transition:none }
+  .click-fx.touch { left:-25px; top:-25px; width:50px; height:50px }
+  .click-fx :is(.arm,.corolla,.pollen,.calyx,.shine) { transform-box:view-box; transform-origin:0 0 }
+  .click-fx .arm { transform:rotate(var(--angle)) scale(1,1);
+    transition:transform .3s cubic-bezier(.2,.9,.24,1.16) }
+  .click-fx.folding .arm { transform:rotate(var(--fold)) scale(var(--w),var(--h));
+    transition:transform .12s var(--step) cubic-bezier(.34,0,.29,1) }
+  .click-fx .corolla,.click-fx .shine { transition:transform .18s,opacity .12s }
+  .click-fx.over:not(.folding) .corolla { transform:rotate(32deg) scale(1.085) }
+  .click-fx .shine,.click-fx .calyx { opacity:0 }
+  .click-fx.over:not(.folding) .shine,.click-fx.folding .calyx { opacity:1 }
+  .click-fx .calyx { transition:opacity .1s }
+  .click-fx .pollen { transition:transform .19s .06s,opacity .16s .06s }
+  .click-fx.folding .pollen { transform:translate(-2px,-3px) scale(.1); opacity:0; transition:all .09s }
   .links a::selection,.details .destination::selection,h1::selection { background:#ffbfdc; color:#220b23 }
   .listen,.garden-switch,.switch { touch-action:pinch-zoom }
   .switch,.garden-switch { -webkit-touch-callout:none }
@@ -370,26 +395,15 @@
       radial-gradient(circle at 57% 92%,#ffbad445,transparent 35%),#230c341f;
     border:1px solid #ffe4f488; box-shadow:inset 0 -2px 4px #ffdee541;
     z-index:-1; pointer-events:none }
-  .blue .switch::after { border-color:#bce9ffb0; background-color:#405eb343 }
-  .blue .switch::before { opacity:1; transform:translateX(0) }
-  @media (hover:hover) and (pointer:fine) {
-    /* A visible caption shares its button's hit area, including the gap. */
-    .switch::before { padding:12px 9px 12px 6px }
-    .garden-switch::after { top:100%; padding:7px 5px }
-    .blue .switch::before,.switch:is(:hover,:focus-visible)::before,
-    .garden-switch:is(:hover,:focus-visible)::after { pointer-events:auto }
-  }
+  .blue .switch::after { border-color:#bce9ffb0;
+    background:radial-gradient(ellipse at 33% 10%,#d4faff55,transparent 40%),#24669b43;
+    box-shadow:inset 0 -2px 5px #92d7ff61 }
   @media (hover:none), (pointer:coarse) {
-    .switch::before,.blue .switch::before,.garden-switch::after {
-      top:calc(100% + 6px); left:50%; right:auto; transform:translateX(-50%); opacity:1;
-      font-size:10px; letter-spacing:.09em; text-shadow:0 1px 4px #12081c,0 0 9px #12081c }
     .switch {
       top:max(calc(var(--cap) - 4px),env(safe-area-inset-top));
       width:var(--diameter); height:var(--diameter);
       right:max(calc(var(--edge) - 6px),env(safe-area-inset-right)) }
     .switch::after { width:46px; height:46px; inset:50% auto auto 50%; transform:translate(-50%,-50%) }
-    .garden-switch::after,.switch::before { pointer-events:auto; padding:5px; margin-top:-5px }
-    .garden-switch[aria-pressed=true]::after { content:"Clear" }
     .garden-switch:active { opacity:.95 }
     .switch:active svg { transform:scale(.91) rotate(-12deg) }
     .copy { width:44px; height:44px }
@@ -410,8 +424,9 @@
     *, *::before, *::after { transition:none !important; animation:none !important }
   }
 </style>
-<script type="module" src="glass.js?v=2"></script>
-<script type="module" src="water.js"></script>
+<script type="module" src="glass.js?v=3"></script>
+<script type="module" src="water.js?v=2"></script>
+<script type="module" src="flower.js"></script>
 </head>
 <body>
 <main class="poster">
@@ -565,7 +580,8 @@
   function setBlue(active) {
     document.documentElement.classList.toggle('blue',active);
     mode.setAttribute('aria-pressed', String(active));
-    document.querySelector('meta[name="theme-color"]').content = active ? '#110d32' : '#291428';
+    document.querySelector('meta[name="theme-color"]').content = active ? '#06132f' : '#291428';
+    document.querySelector('link[rel="icon"]').href = active ? 'haunted-tree-blue.svg' : 'haunted-tree-small.svg';
   }
   mode.addEventListener('click',()=>setBlue(!document.documentElement.classList.contains('blue')));
   const dust = document.querySelector('.dust');
@@ -626,20 +642,35 @@
     node.classList.add('spent');
     setTimeout(() => node.remove(),500);
   }
+  let cleared = false;
   function clearBed() {
     garden.querySelectorAll('.spent').forEach(node=>node.remove());
-    for (const flower of flowers.splice(0)) fade(flower);
+    flowers.length=0;
+    garden.querySelectorAll('.stem:not(.keeper)').forEach(fade);
+    cleared=true;
     bloom.setAttribute('aria-pressed','false');
   }
-  function drawField() {
-    clearBed();
-    garden.querySelectorAll('.rooted').forEach(el=>el.remove());
+  function drawField(returning=false) {
     variety = 0;
     const initial = compact.matches ? small : base;
-    for (const pair of initial) plant(...pair,true);
+    // Two small blossoms frame the edges even after clearing the meadow.
+    const keep = compact.matches ? [3,6] : [2,12];
+    initial.forEach((pair,i)=>{
+      const keeper=keep.includes(i);
+      if (returning ? keeper : cleared && !keeper) return;
+      const stem=plant(...pair,true);
+      if (keeper) stem.classList.add('keeper');
+      if (returning) stem.classList.add('returning');
+    });
   }
   drawField();
-  compact.addEventListener('change',drawField);
+  compact.addEventListener('change',()=>{
+    const filled=flowers.length>0;
+    garden.replaceChildren();
+    flowers.length=0;
+    drawField();
+    if (filled) scatter();
+  });
 
   // Keep transient effects bounded even during a long stroke.
   function animateEffect(node,frames,ms) {
@@ -681,6 +712,11 @@
     setTimeout(()=>burst(x,y,8,false),365);
   }
   function scatter() {
+    if (cleared) {
+      garden.querySelectorAll('.spent').forEach(node=>node.remove());
+      cleared=false;
+      drawField(true);
+    }
     const beds = compact.matches ? [[9,40],[91,49],[17,15],[82,17],[6,8],[96,6],[3,50],[96,64],[21,21],[75,23]]
       : [[3,32],[96,47],[11,47],[89,61],[19,36],[77,41],[7,71],[93,81],[27,39],[72,32],[13,27],[82,58],[4,58],[99,53],[18,53]];
     for (const [x,y] of beds) {
