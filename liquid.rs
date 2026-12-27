@@ -51,7 +51,7 @@ pub extern "C" fn init(rx: f32, ry: f32) -> u32 {
         let (x,y) = (a*rx,b*ry);
         // Slightly relax the normals at the tight ends of an ellipse. This
         // keeps the tip from folding when an inward wave reaches either end.
-        let u = a * 0.52;
+        let u = a * (ry/rx).clamp(0.52, 1.);
         let len = (u*u + b*b).sqrt();
         let (nx,ny) = (u/len,b/len);
         // Boundary displacement times projected arc length gives d(area).

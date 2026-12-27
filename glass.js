@@ -1,16 +1,15 @@
 // The link works on its own. Glass is a small, transparent layer beneath its label.
+import { clamp, meadow, motion, makeSurface, glint, perimeter, paintScene, N } from './surface.js';
+
 (() => {
   const link = document.querySelector('.listen');
-  const meadow = document.querySelector('.land');
   const sparks = link.querySelectorAll('.spark');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   canvas.setAttribute('aria-hidden','true');
 
-  const N = 96, bleed = 20;
-  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const bleed = 20;
   let rx, ry, cx, cy, scale, night, lens, points, solver;
   let fill, edge, inner, shine;
   let pointerX = 0, pointerY = 0, pressure = 0, vx = 0, vy = 0;
@@ -25,13 +24,7 @@
     tile.height = h;
     const t = tile.getContext('2d', {willReadFrequently:true});
     if (!meadow.naturalWidth) return tile;
-    const rect = meadow.getBoundingClientRect();
-    const zoom = Math.max(rect.width/meadow.naturalWidth, rect.height/meadow.naturalHeight);
-    const [px, py] = getComputedStyle(meadow).objectPosition.split(' ').map(v=>parseFloat(v)/100);
-    const dx = rect.left + (rect.width - meadow.naturalWidth*zoom)*px - cx;
-    const dy = rect.top + (rect.height - meadow.naturalHeight*zoom)*py - cy;
-    t.filter = night ? 'hue-rotate(-58deg) saturate(170%) brightness(75%)' : 'saturate(145%)';
-    t.drawImage(meadow, w/2+dx*scale, h/2+dy*scale, meadow.naturalWidth*zoom*scale, meadow.naturalHeight*zoom*scale);
+    paintScene(t,cx,cy,scale,night);
     const src = t.getImageData(0, 0, w, h).data;
     const img = t.createImageData(w,h);
     const dst = img.data;
@@ -90,19 +83,6 @@
     link.classList.add('glass');
   }
 
-  function glint(x,y,w,h,alpha,color) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(w,h);
-    const g = ctx.createRadialGradient(0,0,0,0,0,1);
-    g.addColorStop(0, color);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.globalAlpha = alpha;
-    ctx.fillRect(-1,-1,2,2);
-    ctx.restore();
-  }
-
   // Follow a section of the deformed rim with a tapered specular reflection.
   function sheen(start,end,thickness,inset,alpha,color) {
     ctx.beginPath();
@@ -127,13 +107,7 @@
     const p = points;
     const w = canvas.width/scale, h = canvas.height/scale;
     ctx.clearRect(-w/2,-h/2,w,h);
-    ctx.beginPath();
-    ctx.moveTo((p[0]+p[2*N-2])/2,(p[1]+p[2*N-1])/2);
-    for (let i=0;i<2*N;i+=2) {
-      const next=(i+2)%(2*N);
-      ctx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[next])/2,(p[i+1]+p[next+1])/2);
-    }
-    ctx.closePath();
+    perimeter(ctx,p);
     ctx.save();
     ctx.clip();
     ctx.globalAlpha = .75;
@@ -146,9 +120,9 @@
     ctx.stroke();
     ctx.fillStyle = shine;
     ctx.fill();
-    glint(-rx*.55+lightX*rx*.25,-ry*.85,rx*.52,ry*.52,.59,'#ffedfa');
-    glint(rx*.51+lightX*rx*.24,ry*.84,rx*.49,ry*.5,.57,night?'#9febff':'#ffc0db');
-    if (glow>.01) glint(lightX*rx,lightY*ry,ry*2.3,ry*1.5,glow*.28,night?'#afdeff':'#ffd0ea');
+    glint(ctx,-rx*.55+lightX*rx*.25,-ry*.85,rx*.52,ry*.52,.59,'#ffedfa');
+    glint(ctx,rx*.51+lightX*rx*.24,ry*.84,rx*.49,ry*.5,.57,night?'#9febff':'#ffc0db');
+    if (glow>.01) glint(ctx,lightX*rx,lightY*ry,ry*2.3,ry*1.5,glow*.28,night?'#afdeff':'#ffd0ea');
     ctx.restore();
     ctx.strokeStyle = edge;
     ctx.lineWidth = 1.05 + glow*.35;
@@ -164,19 +138,40 @@
     sparks[1].style.translate = (p[0]-rx).toFixed(2)+'px '+p[1].toFixed(2)+'px';
   }
 
+  // A passing crest produces a short, directional wake. Direct interaction takes priority.
+  let echoStart=null, echoDirection=1;
+  link.addEventListener('watercrest',e=>{
+    if (!motion.matches || !solver || pressure>.15) return;
+    echoDirection=e.detail.fromRight?-1:1;
+    echoStart=performance.now();
+    if (!frame) frame=requestAnimationFrame(animate);
+  });
+
   function animate(t) {
     const dt = last ? clamp((t-last)/1000,1/240,.05) : 1/60;
     last = t;
     const k = 1-Math.exp(-dt*16);
-    const tx = clamp(pointerX/rx,-1,1)*pressure, ty = clamp(pointerY/ry,-1,1)*pressure;
+    let x = pointerX, y = pointerY, ux = vx, uy = vy, power = pressure;
+    if (echoStart !== null) {
+      const progress = clamp((t-echoStart)/320,0,1);
+      if (progress>=1 || pressure>.15) echoStart=null;
+      else {
+        power = .62*Math.sin(progress*Math.PI);
+        x = echoDirection*rx*(2*progress-1);
+        y = ry*(1.65*progress-.9);
+        ux = echoDirection*rx*6.25;
+        uy = ry*5.16;
+      }
+    }
+    const tx = clamp(x/rx,-1,1)*power, ty = clamp(y/ry,-1,1)*power;
     lightX += (tx-lightX)*k;
     lightY += (ty-lightY)*k;
-    glow += (pressure-glow)*k;
-    const remaining = solver.step(dt,pointerX,pointerY,vx,vy,pressure);
+    glow += (power-glow)*k;
+    const remaining = solver.step(dt,x,y,ux,uy,power);
     const decay = Math.exp(-dt*19);
     vx *= decay; vy *= decay;
     draw();
-    const moving = remaining>.035 || Math.abs(tx-lightX)+Math.abs(ty-lightY)+Math.abs(pressure-glow)>.005;
+    const moving = echoStart!==null || remaining>.035 || Math.abs(tx-lightX)+Math.abs(ty-lightY)+Math.abs(pressure-glow)>.005;
     frame = moving ? requestAnimationFrame(animate) : 0;
     if (!frame) last = 0;
   }
@@ -209,18 +204,12 @@
 
   async function setup() {
     cancelAnimationFrame(frame);
+    echoStart=null;
     last = frame = 0;
     reset();
-    if (!motion.matches || solver || !window.WebAssembly) return;
-    try {
-      const response = await fetch('liquid.wasm');
-      if (!response.ok) return;
-      const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
-      solver = instance.exports;
-      reset();
-    } catch {
-      // The static lens still works offline or if WebAssembly is disabled.
-    }
+    if (solver || !motion.matches) return;
+    solver = await makeSurface();
+    if (solver) reset();
   }
 
   link.prepend(canvas);
@@ -241,7 +230,7 @@
   window.addEventListener('pointermove',move,{passive:true});
   window.addEventListener('pointerdown',move,{passive:true});
   window.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') release() },{passive:true});
-  window.addEventListener('pointercancel',release);
+  window.addEventListener('surfaceleave',release);
   document.documentElement.addEventListener('pointerleave',release);
   window.addEventListener('blur',release);
 })();
