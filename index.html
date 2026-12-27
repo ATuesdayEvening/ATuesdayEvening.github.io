@@ -372,7 +372,13 @@
     z-index:-1; pointer-events:none }
   .blue .switch::after { border-color:#bce9ffb0; background-color:#405eb343 }
   .blue .switch::before { opacity:1; transform:translateX(0) }
-  @media (hover:hover) and (pointer:fine) { .switch::before { margin-right:9px } }
+  @media (hover:hover) and (pointer:fine) {
+    /* A visible caption shares its button's hit area, including the gap. */
+    .switch::before { padding:12px 9px 12px 6px }
+    .garden-switch::after { top:100%; padding:7px 5px }
+    .blue .switch::before,.switch:is(:hover,:focus-visible)::before,
+    .garden-switch:is(:hover,:focus-visible)::after { pointer-events:auto }
+  }
   @media (hover:none), (pointer:coarse) {
     .switch::before,.blue .switch::before,.garden-switch::after {
       top:calc(100% + 6px); left:50%; right:auto; transform:translateX(-50%); opacity:1;
