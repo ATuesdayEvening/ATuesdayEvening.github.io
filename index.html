@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ATuesdayEvening · Artist &amp; Producer</title>
-<meta name="description" content="Official site of ATuesdayEvening, artist and producer. Contact shayan.m2017@gmail.com. Instagram @atuesdayeveningg. Label Jumpstr.">
+<meta name="description" content="ATuesdayEvening, artist and producer. Listen on Spotify, follow on Instagram or get in touch.">
 <meta name="theme-color" content="#291428">
 <meta property="og:title" content="ATuesdayEvening">
-<meta property="og:description" content="Artist &amp; producer. Official contact · shayan.m2017@gmail.com">
+<meta property="og:description" content="Listen to ATuesdayEvening on Spotify, find social links and get in touch.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://atuesdayevening.github.io/">
 <meta property="og:url" content="https://atuesdayevening.github.io/">
@@ -21,7 +21,7 @@
     location.replace('https://electricevolutiongames.github.io/' + location.hash);
   }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2328112b'/%3E%3Cpath fill='%23ffc9ed' d='M32 2C36 26 36 26 60 32 36 37 36 37 32 62 27 37 27 37 3 32 27 26 27 26 32 2Z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="haunted-tree-small.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,16 +29,16 @@
   "name": "ATuesdayEvening",
   "url": "https://atuesdayevening.github.io/",
   "jobTitle": ["Artist", "Music Producer"],
-  "email": "shayan.m2017@gmail.com",
+  "image": "https://atuesdayevening.github.io/haunted-tree.svg",
   "sameAs": ["https://www.instagram.com/atuesdayeveningg/", "https://open.spotify.com/artist/3vBxzFlkB1mZoeixphP8JT"]
 }
 </script>
 <style>
   * { box-sizing: border-box }
-  html { color-scheme: dark; background: #180e20; color: #fff6fa; --ice: #ffd1e6 }
+  html { color-scheme: dark; background: #180e20; color: #fff6fa; --ice: #ffd2de }
   body, h1, p { margin: 0 }
   body { font-family: Text, Georgia, serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust:100% }
-  a, button { color: inherit; font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: #fce0ff33 }
+  a, button, summary { color: inherit; font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: #fce0ff33 }
   a { text-underline-offset: .2em; text-decoration: none }
   button { border: 0; padding: 0; appearance: none; background: none; cursor: pointer }
   button[hidden], [hidden] { display:none }
@@ -46,7 +46,7 @@
   ::selection { background: #f7bddf; color: #1f1022 }
   svg { display:block; flex:none; overflow:visible }
 
-  .poster { position:relative; isolation:isolate; height:100vh; height:100dvh; min-height:490px;
+  .poster { --edge:max(2.7vw,18px); --cap:max(2.7vh,14px); position:relative; isolation:isolate; height:100vh; height:100dvh; min-height:490px;
     overflow:hidden; overflow:clip; container-type:size }
   .art, .art::before, .art::after, .land, .dust { position:absolute; inset:0; pointer-events:none }
   .art { overflow:hidden; z-index:-1; background:#421c3a }
@@ -54,9 +54,11 @@
     filter:saturate(1.045) brightness(.91) }
   .art::before, .art::after { content:""; z-index:1; transition:opacity 1.3s ease }
   .art::before { background:
-    linear-gradient(#200d2930, transparent 21%, #17072115 36%, #240f2969 52%, #200c2078 70%, #180617b8 86%, #110417ff 106%),
+    radial-gradient(ellipse 35% 42% at top left, #1b082ac9, transparent 90%),
+    linear-gradient(#200d2945, transparent 22%, #17072115 36%, #240f2966 50%, #200c2096 69%, #180617b8 83%, #110417 103%),
     radial-gradient(ellipse 75% 80% at 50% 43%, transparent 30%, #2a0e321c 60%, #13071dda 109%) }
   .art::after { opacity:0; background:
+    radial-gradient(ellipse 35% 42% at top left, #15062dc9, transparent 90%),
     linear-gradient(#05002c6b, #2115670f 27%, #1f10621f 38%, #110d4366 55%, #11062e66 70%, #120629a4 85%, #040222f7 109%),
     radial-gradient(ellipse 75% 80% at 50% 43%, transparent 25%, #00093824 60%, #05001ced 109%) }
   .dust { overflow:hidden; z-index:-1 }
@@ -65,39 +67,55 @@
   .spark::before { content:""; display:block; width:100%; height:100%; background:currentColor;
     clip-path:polygon(50% 0%,55% 35%,62% 45%,100% 50%,62% 55%,55% 65%,50% 100%,45% 65%,38% 55%,0 50%,38% 45%,45% 35%) }
 
-  .name { text-align:center; position:absolute; inset:53% 0 auto; transform:translateY(-50%) }
+  .name { text-align:center; position:absolute; inset:51.7% 0 auto; transform:translateY(-50%) }
   h1 { font:400 min(10.5vw,16.3vh)/1 EveningTitle,"Times New Roman",serif;
     font-size:min(10.5vw,16.3cqh); white-space:nowrap; width:max-content; margin-inline:auto; color:#fff9f7;
     letter-spacing:-.012em;
     text-shadow:0 1px 5px #380f3599, 0 3px 19px #2a0c30b8, 0 1px 21px #ffcded6b }
-  .roles { position:absolute; top:67%; inset-inline:0; display:flex; justify-content:center; align-items:center; gap:1.5em;
-    font:500 clamp(13px,1.28vw,19px)/1.35 Text,Georgia,serif; letter-spacing:.34em;
+  .roles { position:absolute; top:64.3%; inset-inline:0; display:flex; justify-content:center; align-items:center; gap:1.05em;
+    font:500 clamp(11px,.94vw,14px)/1.4 Text,Georgia,serif; letter-spacing:.27em;
     text-transform:uppercase; color:#ffeff9; text-shadow:0 0 5px #22081e, 0 1px 9px #22081e }
-  .roles span { font:italic 1.24em/1 Georgia,serif; text-transform:none; letter-spacing:0; color:var(--ice); margin-inline:-.25em .08em }
-  .links { position:absolute; inset:auto 0 max(8%,env(safe-area-inset-bottom)); margin:auto;
-    width:min(960px,94%); display:grid; grid-template-columns:1fr 1.1fr 1fr;
+  .roles span { font:italic 1.2em/1 Georgia,serif; color:var(--ice); letter-spacing:0; margin-inline:-.15em .04em }
+  .roles::before, .roles::after { content:""; width:clamp(23px,3.3vw,48px); height:1px;
+    background:linear-gradient(90deg,transparent,var(--ice)); opacity:.72 }
+  .roles::after { transform:scaleX(-1) }
+  .links { position:absolute; inset:auto 0 max(6.6%,env(safe-area-inset-bottom)); margin:auto;
+    width:min(890px,94%); display:grid; grid-template-columns:1fr 1.08fr 1fr;
     align-items:center; justify-items:center; text-align:center; font-style:normal;
     text-shadow:0 1px 6px #190c20, 0 -1px 10px #18071f }
-  .details { display:flex; flex-direction:column; gap:.22em; align-items:center; font-size:clamp(19px,1.55vw,24px) }
-  .eyebrow { font:400 clamp(10.5px,.8vw,13px)/1.5 Mono,monospace; letter-spacing:.19em; text-transform:uppercase; color:var(--ice) }
+  .details { display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; min-height:48px; font-size:clamp(17px,1.35vw,20px) }
+  .eyebrow { font:400 clamp(10px,.76vw,11px)/1.5 Mono,monospace; letter-spacing:.19em; text-transform:uppercase; color:var(--ice) }
   .destination { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1.25; transition:text-shadow .25s }
   .destination svg { width:.62em; height:.62em; opacity:.92; transition:transform .25s ease }
-  .details a:hover, a.details:hover .destination { text-shadow:0 0 12px #ffd0e7; text-decoration:underline; text-decoration-thickness:1px }
+  a.details:hover .destination { text-shadow:0 0 12px #ffd0e7; text-decoration:underline; text-decoration-thickness:1px }
   a.details:hover svg { transform:translate(2px,-2px) }
-  .contact { position:relative; width:100% }
-  .separator { position:absolute; top:50%; transform:translateY(-50%); color:var(--ice); font-size:17px; line-height:1 }
+  .contact { position:relative; width:100%; display:grid; place-items:center; min-height:48px }
+  .separator { position:absolute; top:50%; transform:translateY(-50%); color:var(--ice); font-size:15px; line-height:1 }
   .separator:first-child { left:0 }
   .separator:last-child { right:0 }
-  .address { position:relative; display:flex; justify-content:center; align-items:center }
-  .copy { position:absolute; left:calc(100% - 3px); width:40px; height:42px; display:grid; place-items:center; color:var(--ice) }
+  .email { display:block; font-size:clamp(15px,1.22vw,18px) }
+  .email summary { min-width:126px; min-height:48px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:4px; list-style:none; cursor:pointer; pointer-events:auto }
+  .email summary::-webkit-details-marker { display:none }
+  .email .destination { line-height:1.4 }
+  .email summary .destination svg { width:11px; height:11px; color:var(--ice) }
+  .email summary:hover .destination { text-shadow:0 0 10px var(--ice) }
+  .email[open] summary { justify-content:flex-start; min-height:22px }
+  .email[open] .closed, .email:not([open]) .opened { display:none }
+  .email .opened::after { content:""; display:inline-block; width:6px; height:6px; margin-left:8px;
+    border-top:1px solid; border-left:1px solid; transform:translateY(1px) rotate(45deg) }
+  .address { position:relative; display:flex; align-items:center; justify-content:center; min-height:26px; white-space:nowrap }
+  .address a { font-size:clamp(14px,1.14vw,16px); min-height:26px }
+  .address a:hover { text-decoration:underline }
+  .copy { position:absolute; left:100%; width:36px; height:38px; display:grid; place-items:center; color:var(--ice) }
   .copy svg { width:16px; height:16px; transition:transform .2s }
   .copy:hover { color:white }
   .copy:hover svg { transform:scale(1.12) }
   .copy:active svg { transform:scale(.94) }
   .answer { position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); font:11px/1.3 Mono,monospace; letter-spacing:.05em; white-space:nowrap }
-  .switch { position:absolute; right:max(2.5%,env(safe-area-inset-right)); top:max(2.8%,env(safe-area-inset-top));
+  .switch { position:absolute; right:max(var(--edge),env(safe-area-inset-right)); top:max(var(--cap),env(safe-area-inset-top));
     height:46px; width:46px; display:grid; place-items:center; color:#fff8fc; filter:drop-shadow(0 1px 4px #240526ba) }
-  .switch svg { width:24px; height:24px; transition:transform .3s }
+  .switch svg { width:26px; height:26px; transition:transform .3s }
   .switch:hover svg { transform:rotate(-14deg) scale(1.12) }
   .sun, .blue .moon { display:none }
   .blue .sun { display:block }
@@ -117,55 +135,37 @@
     .land { object-position:50% 43% }
   }
   @media (max-width:1000px) {
-    .links { width:98%; grid-template-columns:1fr 1.2fr 1fr }
+    .links { width:96%; grid-template-columns:1fr 1.15fr 1fr }
     .separator { display:none }
   }
   @media (max-aspect-ratio:1/1) and (min-width:741px) {
-    .roles { top:63% }
-    .links { bottom:11% }
     h1 { font-size:11.5vw }
     .land { object-position:34% 50% }
   }
   @media (max-width:740px) {
     .poster { min-height:540px }
-    .links { bottom:max(7%,env(safe-area-inset-bottom)); display:flex; justify-content:space-evenly; flex-wrap:wrap; gap:24px 0; width:100% }
-    .details { font-size:clamp(17px,4.9vw,21px); gap:.18em; min-height:44px; justify-content:center }
-    .contact { order:-1; flex-basis:100%; font-size:clamp(19px,5.95vw,24px) }
+    .links { grid-template-columns:1.2fr 1fr; width:min(100%,540px) }
+    .details { font-size:clamp(15px,4.25vw,18px); gap:3px; min-height:44px }
+    .contact { grid-row:2; grid-column:1/-1 }
+    .email { font-size:15px }
+    .answer { top:calc(100% + 2px); font-size:10px }
     h1 { font-size:min(11.9vw,14cqh); letter-spacing:-.014em }
-    .roles { top:min(60%,calc(49% + 14vw)); font-size:clamp(12px,2.7vw,15px); gap:1em; letter-spacing:.3em }
-    .name { top:48% }
-    .relic { height:79%; top:-2.5% }
     .land { object-position:34% 50% }
     .spark { font-size:calc(var(--size) * .82) }
-    .copy { width:36px; left:calc(100% - 1px) }
-    .answer { top:calc(100% + 2px) }
-  }
-  @media (max-width:740px) and (max-height:655px) {
-    .links { bottom:max(4%,env(safe-area-inset-bottom)); gap:18px 0 }
-    .name { top:46% }
-    .relic { height:75% }
-    .roles { top:min(58%,calc(47% + 14vw)) }
-    .contact { font-size:clamp(18px,5.95vw,21px) }
-    .eyebrow { font-size:10px }
-    .answer { font-size:10px }
   }
   @media (min-width:530px) and (max-height:545px) {
-    .poster { min-height:312px }
+    .poster { min-height:320px; --cap:8px }
     .land { object-position:50% 43% }
-    .links { bottom:max(6%,env(safe-area-inset-bottom)); width:96%; display:grid; grid-template-columns:1fr 1.33fr 1fr }
-    .details, .contact { font-size:clamp(15px,2.5vw,18px); order:initial; min-height:40px; gap:1px }
+    .links { width:98%; grid-template-columns:1fr 1.25fr 1fr }
+    .contact { grid-row:auto; grid-column:auto }
+    .details { min-height:40px; gap:1px }
     .eyebrow { font-size:9px }
-    .name { top:49% }
-    .roles { top:64%; font-size:11px }
-    .relic { height:79% }
     .answer { font-size:10px; top:calc(100% + 2px) }
-
-    .separator { display:none }
   }
 
   @media (any-pointer:fine) {
     html, body, main { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20stop-color%3D%22%23ffe3f3%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23ff93c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb579c%22%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23341431%22%20stroke-width%3D%222.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23cdf18b%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M24%2027Q24%2018%2034%2018Q32%2026%2024%2027ZM25%2029Q18%2025%2014%2031Q20%2034%2025%2029Z%22%20fill%3D%22%23a1bd70%22%20stroke%3D%22%23443044%22%20stroke-width%3D%221%22%2F%3E%20%3Cpath%20d%3D%22M25%2026L31%2021M24%2029%2017%2031%22%20stroke%3D%22%23f8f0a5%22%2F%3E%20%3Cg%20transform%3D%22rotate(-19%2014%2014)%22%3E%3Cg%20transform%3D%22rotate(0%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224.2%22%20fill%3D%22%23ffb846%22%20stroke%3D%22%23963452%22%2F%3E%20%3Ccircle%20cx%3D%2213.6%22%20cy%3D%2213.3%22%20r%3D%222.9%22%20fill%3D%22%23fff2a7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2212.8%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 14 14, auto }
-    a, button, a *, button *, .crown { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20stop-color%3D%22%23fffaff%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23ffcae6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb579c%22%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23341431%22%20stroke-width%3D%222.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23cdf18b%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M24%2027Q24%2018%2034%2018Q32%2026%2024%2027ZM25%2029Q18%2025%2014%2031Q20%2034%2025%2029Z%22%20fill%3D%22%23a1bd70%22%20stroke%3D%22%23443044%22%20stroke-width%3D%221%22%2F%3E%20%3Cpath%20d%3D%22M25%2026L31%2021M24%2029%2017%2031%22%20stroke%3D%22%23f8f0a5%22%2F%3E%20%3Cg%20transform%3D%22rotate(14%2014%2014)%20translate(-1.1%20-1.1)%20scale(1.08)%22%3E%3Cg%20transform%3D%22rotate(0%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224.2%22%20fill%3D%22%23ffb846%22%20stroke%3D%22%23963452%22%2F%3E%20%3Ccircle%20cx%3D%2213.6%22%20cy%3D%2213.3%22%20r%3D%222.9%22%20fill%3D%22%23fff2a7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2212.8%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%20%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23ae507e%22%20stroke-width%3D%22.6%22%20d%3D%22M30%201%2031%206%2035%207%2031%208%2030%2013%2029%208%2025%207%2029%206ZM5%2024%206%2027%209%2028%206%2029%205%2033%204%2029%201%2028%204%2027Z%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 14 14, pointer }
+    a, button, summary, a *, button *, summary *, .crown { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20stop-color%3D%22%23fffaff%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23ffcae6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb579c%22%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23341431%22%20stroke-width%3D%222.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2016Q20%2028%2031%2033%22%20fill%3D%22none%22%20stroke%3D%22%23cdf18b%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M24%2027Q24%2018%2034%2018Q32%2026%2024%2027ZM25%2029Q18%2025%2014%2031Q20%2034%2025%2029Z%22%20fill%3D%22%23a1bd70%22%20stroke%3D%22%23443044%22%20stroke-width%3D%221%22%2F%3E%20%3Cpath%20d%3D%22M25%2026L31%2021M24%2029%2017%2031%22%20stroke%3D%22%23f8f0a5%22%2F%3E%20%3Cg%20transform%3D%22rotate(14%2014%2014)%20translate(-1.1%20-1.1)%20scale(1.08)%22%3E%3Cg%20transform%3D%22rotate(0%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2014%2014)%22%3E%20%3Cpath%20fill%3D%22url(%23p)%22%20stroke%3D%22%23672343%22%20stroke-width%3D%22.9%22%20d%3D%22M14%2014C11%2012%206%207%209%203Q11%20.2%2014%203Q17%20.2%2019%203C22%207%2017%2012%2014%2014Z%22%2F%3E%20%3Cpath%20d%3D%22M14%2012%2011.5%206.8%2014%209%2016.5%206.8Z%22%20fill%3D%22%23ec508d%22%20opacity%3D%22.8%22%2F%3E%20%3Cpath%20d%3D%22M10%205.3Q10.7%203.1%2012.2%204%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%224.2%22%20fill%3D%22%23ffb846%22%20stroke%3D%22%23963452%22%2F%3E%20%3Ccircle%20cx%3D%2213.6%22%20cy%3D%2213.3%22%20r%3D%222.9%22%20fill%3D%22%23fff2a7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2212.8%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%20%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23ae507e%22%20stroke-width%3D%22.6%22%20d%3D%22M30%201%2031%206%2035%207%2031%208%2030%2013%2029%208%2025%207%2029%206ZM5%2024%206%2027%209%2028%206%2029%205%2033%204%2029%201%2028%204%2027Z%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 14 14, pointer }
   }
   @media (prefers-reduced-motion:no-preference) {
     .dust .spark::before {
@@ -201,12 +201,9 @@
     transform-origin:center; animation:spin 58s linear infinite }
   .inner { animation:spin 84s linear infinite reverse }
   @keyframes spin { to { transform:rotate(360deg) } }
-  .name { top:51.7% }
-  .roles { top:64.3% }
-  .links { bottom:max(6.6%,env(safe-area-inset-bottom)) }
-  .listen { --metal: #ffd4e5c9; position:absolute; inset:76% auto auto 50%;
+  .listen { --metal: #ffcfddcc; position:absolute; inset:76% auto auto 50%;
     transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center;
-    font-size:clamp(19px,1.53vw,24px); gap:.55em; white-space:nowrap; color:#fff8f8;
+    font-size:clamp(18px,1.48vw,22px); gap:.55em; white-space:nowrap; color:#fff8f8;
     height:clamp(48px,6.4cqh,62px); padding:0 1.85em; border-radius:50%; border:1px solid var(--metal);
     background:#32112cbf; box-shadow:inset 0 0 17px #ff77b337, 0 3px 22px #1205105e;
     transition:background .3s, box-shadow .3s, border-color .3s; text-shadow:0 1px 5px #381534 }
@@ -223,19 +220,28 @@
   .listen:hover .spark { transform:translate(-50%,-50%) rotate(90deg) scale(1.24) }
   .listen:hover .external { transform:translate(2px,-2px) }
   .listen:active { transform:translate(-50%,-50%) scale(.97) }
+  /* Canvas only paints the moving glass. The native link, text and hit area stay still. */
+  .listen canvas { position:absolute; z-index:-1; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none }
+  .listen.glass, .listen.glass:is(:hover,:focus-visible), .blue .listen.glass:is(:hover,:focus-visible) {
+    background:none; border-color:transparent; box-shadow:none; transition:none;
+    text-shadow:0 1px 3px #19071e,0 0 7px #1f061f }
+  .listen.glass::before { display:none }
+  .listen.glass .spark { pointer-events:none }
+  .listen.glass:active { transform:translate(-50%,-50%) }
+  .listen.glass:focus-visible { outline-offset:7px }
 
-  .garden-switch { position:absolute; top:max(2.8%,env(safe-area-inset-top)); left:max(2.5%,env(safe-area-inset-left));
-    width:46px; height:46px; display:grid; place-items:center; filter:drop-shadow(0 1px 4px #240526ba); color:#fffbf5 }
-  .garden-switch svg { width:27px; height:27px; transition:transform .45s }
-  .garden-switch .bud { fill:#ffd7e61c; transition:fill .5s }
-  .garden-switch[aria-pressed=true] .bud { fill:#ff9bc3bd }
-  .garden-switch:hover svg { transform:scale(1.15) rotate(11deg) }
-  .garden-switch::after { content:"Bloom"; position:absolute; left:100%; white-space:nowrap;
-    font:11px/1.4 Mono,monospace; letter-spacing:.1em; text-transform:uppercase;
-    opacity:0; transform:translateX(-4px); transition:.25s; pointer-events:none }
+  /* The tree is also the bloom control. */
+  .garden-switch { position:absolute; top:max(var(--cap),env(safe-area-inset-top)); left:max(var(--edge),env(safe-area-inset-left));
+    width:clamp(64px,min(7.5vw,12cqh),112px); color:#fff5fa; filter:drop-shadow(0 2px 6px #20071fd1) }
+  .garden-switch img { width:100%; display:block; height:auto; transition:filter .35s,transform .4s }
+  .garden-switch[aria-pressed=true] img { filter:drop-shadow(0 0 6px #ffb7c596) }
+  .garden-switch:hover img { transform:scale(1.06) }
+  .garden-switch::after { content:"Bloom"; position:absolute; top:calc(100% + 7px); left:50%; white-space:nowrap;
+    font:10px/1.4 Mono,monospace; letter-spacing:.1em; text-transform:uppercase;
+    opacity:0; transform:translate(-50%,-3px); transition:.25s; pointer-events:none }
   .garden-switch[aria-pressed=true]::after { content:"Clear blooms" }
   @media (hover:hover) {
-    .garden-switch:is(:hover,:focus-visible)::after { opacity:1; transform:translateX(0) }
+    .garden-switch:is(:hover,:focus-visible)::after { opacity:1; transform:translate(-50%,0) }
   }
   .trail,.garden,.wish { position:absolute; inset:0; overflow:hidden; pointer-events:none }
   .garden,.wish { z-index:-1 }
@@ -292,7 +298,8 @@
   }
   @media (max-width:740px) {
     .relic { height:79% }
-    .roles { top:min(58%,calc(48% + 14vw)); font-size:clamp(12px,2.7vw,15px); gap:1em; letter-spacing:.3em }
+    .roles { top:min(57%,calc(47% + 13vw)); font-size:clamp(10px,2.6vw,11.5px); gap:.88em; letter-spacing:.21em }
+    .garden-switch { width:clamp(52px,14vw,66px) }
     .name { top:47% }
     .listen { top:calc(79.5% - 85px); height:46px; font-size:18px; padding:0 1.65em }
     .links { bottom:max(5%,env(safe-area-inset-bottom)); gap:19px 0 }
@@ -300,7 +307,7 @@
     .listen .spark { font-size:12px }
   }
   @media (max-width:740px) and (max-height:760px) {
-    .links { bottom:max(3.2%,env(safe-area-inset-bottom)); gap:14px 0 }
+    .links { bottom:max(26px,3.5%,env(safe-area-inset-bottom)); gap:14px 0 }
     .listen { height:42px; font-size:17px }
     .roles { top:min(56%,calc(46.5% + 13vw)) }
     .name { top:45.5% }
@@ -310,7 +317,7 @@
     .listen { height:39px; font-size:16px }
     .roles { top:54% }
     .name { top:44.5% }
-    .links { bottom:max(2.7%,env(safe-area-inset-bottom)); gap:12px 0 }
+    .links { bottom:max(24px,env(safe-area-inset-bottom)); gap:5px 0 }
     .relic { height:72% }
     .details { min-height:39px }
     .answer { top:calc(100% - 1px); font-size:9px }
@@ -318,25 +325,32 @@
   @media (min-width:741px) and (max-height:620px) {
     .listen { top:75%; font-size:17px; height:41px }
     .links { bottom:5% }
-    .roles { top:63%; font-size:12px }
+    .roles { top:63%; font-size:10.5px }
     .name { top:50% }
-    .details { font-size:18px }
+    .details { font-size:16px }
   }
   @media (min-width:530px) and (max-height:545px) {
     .name { top:44%; font-size:1em }
     h1 { font-size:min(9.8vw,14cqh) }
     .relic { height:71% }
-    .roles { top:55%; font-size:10.5px }
+    .roles { top:55%; font-size:10px }
     .listen { top:69%; height:clamp(30px,8.6cqh,39px); font-size:clamp(14px,3.6cqh,17px) }
     .listen .spark { font-size:11px }
     .links { bottom:max(4%,env(safe-area-inset-bottom)); gap:0 }
-    .details, .contact { font-size:clamp(15px,2.5vw,18px) }
+    .details { font-size:clamp(14px,2.3vw,16px) }
+    .contact, .email summary { min-height:40px }
+    .email { font-size:14px }
+    .email[open] summary { min-height:16px }
+    .email .address a { font-size:13px }
+    .garden-switch { width:clamp(44px,11cqh,60px) }
+    .answer { top:100%; font-size:9px }
     .garden { top:48% }
   }
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { transition:none !important; animation:none !important }
   }
 </style>
+<script src="glass.js" defer></script>
 </head>
 <body>
 <main class="poster">
@@ -392,16 +406,24 @@
       <span class="eyebrow">Instagram</span>
       <span class="destination">@atuesdayeveningg <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></span>
     </a>
-    <div class="details contact">
+    <div class="contact">
       <span class="separator" aria-hidden="true">✧</span>
-      <span class="eyebrow">Official contact</span>
-      <div class="address">
-        <a class="destination" href="mailto:shayan.m2017@gmail.com">shayan.m2017@gmail.com</a>
-        <button type="button" class="copy" title="Copy email address" aria-label="Copy email address" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
-        </button>
-        <span class="answer" role="status"></span>
-      </div>
+      <details class="email">
+        <summary>
+          <span class="eyebrow closed">Contact</span>
+          <span class="destination closed">Show email
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 4 5 5 5-5"/></svg>
+          </span>
+          <span class="eyebrow opened">Hide email</span>
+        </summary>
+        <div class="address">
+          <a class="destination" href="mailto:shayan.m2017@gmail.com">shayan.m2017@gmail.com</a>
+          <button type="button" class="copy" title="Copy email address" aria-label="Copy email address" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+          </button>
+          <span class="answer" role="status"></span>
+        </div>
+      </details>
       <span class="separator" aria-hidden="true">✧</span>
     </div>
     <a class="details" rel="noopener noreferrer" target="_blank" href="https://jumpstr.io/">
@@ -409,12 +431,11 @@
       <span class="destination">jumpstr.io <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#arrow"/></svg></span>
     </a>
   </address>
-  <button class="garden-switch" type="button" aria-label="Bloom the meadow" aria-pressed="false" hidden>
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M15 28q3-6 1-11m0 11c-3-6-5-7-12-7 3 6 5 7 12 7Zm1-3q5-9 12-8-3 7-12 8Z"/>
-      <path class="bud" d="M13.2 7.2C11-1 21-1 18.8 7.2c7.3-4.1 10.7 4.7 2.1 5.4 6 6.1-2.5 10.9-4.9 3.3-2.4 7.6-10.9 2.8-4.9-3.3C2.5 11.9 5.9 3.1 13.2 7.2Z"/>
-      <circle cx="16" cy="10.8" r="2.3"/>
-    </svg>
+  <button class="garden-switch" type="button" aria-label="Bloom the meadow" aria-pressed="false" disabled>
+    <picture>
+      <source media="(max-width: 950px), (max-height: 590px)" srcset="haunted-tree-small.svg">
+      <img src="haunted-tree.svg" width="1200" height="1320" alt="ATuesdayEvening haunted tree" draggable="false">
+    </picture>
   </button>
   <div class="garden" aria-hidden="true"></div>
   <div class="wish" aria-hidden="true"></div>
@@ -446,7 +467,18 @@
   const copyButton = document.querySelector('.copy');
   const answer = document.querySelector('.answer');
   const address = document.querySelector('a[href^="mailto:"]');
+  const contact = document.querySelector('.email');
   let timer;
+  contact.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && contact.open) {
+      contact.open = false;
+      contact.querySelector('summary').focus();
+    }
+  });
+  contact.addEventListener('toggle', () => {
+    clearTimeout(timer);
+    answer.textContent = '';
+  });
   copyButton.hidden = false;
   copyButton.addEventListener('click', async () => {
     let copied = false;
@@ -597,7 +629,7 @@
     if (motion.matches) next();
     else for (const [x,y] of beds) plant(x,y,compact.matches ? 5.6 : 1.3+y/31,between(-18,18),.85);
   }
-  bloom.hidden = false;
+  bloom.disabled = false;
   bloom.addEventListener('click',()=>{
     if (!flowers.length) return scatter();
     clearBed();
@@ -628,8 +660,8 @@
   }
   const caption = document.createRange();
   caption.selectNodeContents(document.querySelector('.roles'));
-  const safeZones = [caption,...document.querySelectorAll('h1,.listen,.links a,.address,.copy,.eyebrow')];
-  const blocked = target => target.closest('a,button,.address,.details');
+  const safeZones = [caption,...document.querySelectorAll('h1,.listen,.links a,.address,.copy,.eyebrow,summary')];
+  const blocked = target => target.closest('a,button,.address,.details,summary');
   let brush = null;
   poster.addEventListener('pointerdown', e=>{
     if (!e.isPrimary || e.button!==0 || blocked(e.target) || e.target.closest('h1')) return;
